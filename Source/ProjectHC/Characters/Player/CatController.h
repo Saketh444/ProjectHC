@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "CatController.generated.h"
 
+struct FInputActionValue;
 class UInputAction;
 class UInputMappingContext;
 /**
@@ -25,8 +26,13 @@ protected:
 	
 	/*Input Actions*/
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	UInputAction* MoveAction;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	UInputAction* PauseAction;
 	
 	/*Input Functions*/
+	void Move(const FInputActionValue& Value);
+	
 	void OpenPauseMenu();
 };

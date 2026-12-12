@@ -28,9 +28,20 @@ void ACatController::SetupInputComponent()
 
 	if (UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(InputComponent))
 	{
+		//Move Action
+		EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ACatController::Move);
+		
 		//Pause Action
 		EnhancedInput->BindAction(PauseAction, ETriggerEvent::Started, this, &ACatController::OpenPauseMenu);
 	}
+}
+
+void ACatController::Move(const FInputActionValue& Value)
+{
+	const FVector2D Movement = Value.Get<FVector2D>();
+	
+	GetPawn()->AddMovementInput(FVector::ForwardVector, Movement.Y);
+	GetPawn()->AddMovementInput(FVector::RightVector, Movement.X);
 }
 
 void ACatController::OpenPauseMenu()
